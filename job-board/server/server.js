@@ -20,4 +20,5 @@ app.use("/graphql", apolloMiddleware(apolloServer));
 
 app.listen({ port: PORT }, () => {
   console.log(`Server running on port ${PORT}`);
+  console.log(`graphql endpoint: http://localhost:${PORT}/graphql`);
 });
