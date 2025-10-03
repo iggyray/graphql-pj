@@ -1,17 +1,19 @@
+import { getJobs } from "./db/jobs.js";
+import { getCompany } from "./db/companies.js";
+
 export const resolvers = {
   Query: {
     greeting: () => "hii",
-    jobs: () => [
-      {
-        id: "1",
-        title: "title1",
-        description: "goo",
-      },
-      {
-        id: "2",
-        title: "title2",
-        description: "goo",
-      },
-    ],
+    jobs: async () => await getJobs(),
+  },
+  Job: {
+    date: (job) => toIsoDate(job.createdAt),
+    company: async (job) => await getCompany(job.companyId),
   },
 };
+
+function toIsoDate(dateStr) {
+  return dateStr.slice(0, "yyyy-mm-dd".length);
+}
+
+// lesson 3-22: resolver chain - useful explanation of how graphql resolves queries
